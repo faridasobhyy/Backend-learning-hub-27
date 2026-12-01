@@ -3,11 +3,11 @@ export{}
 
 
 type itemId = number | string;
-type ItemCategory = "electronics" | "books";
+type ItemCategory = "electronics" | "books"|"personal";
 enum ItemStatus {
   Lost = "Lost",
   Found = "Found",
-  Sold = "Sold",
+  Returned = "Returned",
 }
 
 interface LostItem {
@@ -35,27 +35,27 @@ let item2: LostItem = {
   reportedAt: new Date(),
 };
 
-function reportedItem(name: string, category: ItemCategory, id: itemId):LostItem {
+  
+function reportedItem(name: string, category: ItemCategory, id: itemId, status: ItemStatus=ItemStatus.Lost):LostItem {
   return {
     id,
     name,
     category,
-    status: ItemStatus.Lost,
+    status,
 
     reportedAt: new Date(),
   };
 }
-
 function findItem(items:LostItem[],id:itemId):LostItem|undefined{
     return items.find(item=>id===item.id)
 }
-
 const reportedItems:LostItem[]=[item1,item2]
+
 const location:[string,number]=["Building 18",33]
-console.log('${item1.name} and ${item2.name} were found in ${location[0]} room ${location[1]' )
+console.log(`${item1.name} and ${item2.name} were found in ${location[0]} room ${location[1]}` )
 
 
-function (ItemID:itemId):number{
+function formatId (ItemID:itemId):number{
     if(typeof(ItemID)==="string"){
        return Number(ItemID)
     }
@@ -63,5 +63,29 @@ function (ItemID:itemId):number{
 }
 
 
+function wrapInResponse<T>(obj:T):{success:boolean,data:T}{
+  return{
+    success:true,
+data:obj
+  }}
+
+wrapInResponse<LostItem>(item1);
+wrapInResponse<LostItem[]>(reportedItems);
+
+function update(item:LostItem ,updates:Partial<LostItem>):LostItem{
+return{...item,...updates}
+
+} 
+class rescueTeam{
+  constructor( readonly teamName:string,
+   private reportedItems:LostItem[]){}
+  
+   public addLostItem(item:LostItem) {
+    this.reportedItems.push(item)
+  }
+ public  display(){
+    console.log(this.reportedItems)
+  }
+}
 
 
