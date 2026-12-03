@@ -1,4 +1,4 @@
-import mongoose, { Document } from "mongoose";
+import mongoose, { Document, Schema } from "mongoose";
 
 export interface ITreasure extends Document {
   name: string;
@@ -12,5 +12,13 @@ export interface ITreasure extends Document {
 //   category:    String, required
 //   value:       Number, required
 //   description: String, optional
+const treasureSchema=new Schema<ITreasure>({
+name:{type:String,required:true},
+category:{type:String,required:true},
+value:{type:Number,required:true},
+description:{type:String},
 
-export const Treasure = mongoose.model<ITreasure>("Treasure", /* treasureSchema */ new mongoose.Schema({}));
+
+})
+
+export const Treasure = mongoose.model<ITreasure>("Treasure",treasureSchema);

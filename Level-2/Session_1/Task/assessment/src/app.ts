@@ -8,10 +8,21 @@ import treasureRouter from "./routes/treasure.routes";
 const app: Application = express();
 
 // TODO: register express.json()
+app.use(express.json())
 // TODO: register logger middleware
+app.use(logger)
 // TODO: GET /health  -> 200 { status: "ok" }
+app.get("/health", (req, res) => {
+  return res.status(200).json({ status: "ok" });
+});
 // TODO: mount authRouter on "/auth"
+app.use("/auth", authRouter);
+
+// Swagger documentation
 // TODO: mount treasureRouter on "/treasures"
+app.use("/treasures", treasureRouter);
+
 // TODO: mount swagger UI on "/api-docs"
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 export default app;
