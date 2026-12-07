@@ -30,6 +30,7 @@ export class CoursesService {
   instructor,
   category,
   duration}: CreateCourseDto) {
+    
     const course:coursesInterface={
       id:this.courses.length + 1,
       title,
@@ -67,7 +68,7 @@ return course
 const course=this.courses.find(c=>c.id===parseInt(id))
  
 if(!course){
-  throw new NotFoundException("product not found")
+  throw new NotFoundException("course not found")
 }
 
 if(updateCourseDto.title)course.title=updateCourseDto.title

@@ -3,32 +3,27 @@ import { LessonsService } from './lessons.service.js';
 import { CreateLessonDto } from './dto/create-lesson.dto.js';
 import { UpdateLessonDto } from './dto/update-lesson.dto.js';
 
-@Controller('lessons')
+@Controller()
 export class LessonsController {
   constructor(private readonly lessonsService: LessonsService) {}
 
-  @Post()
-  create(@Body() createLessonDto: CreateLessonDto) {
-    return this.lessonsService.create(createLessonDto);
+  @Post('/courses/:courseId/lessons')
+  create(@Param('courseId') courseId:string,@Body() body: CreateLessonDto) {
+    return this.lessonsService.addLesson(courseId,body);
   }
 
-  @Get()
-  findAll() {
-    return this.lessonsService.findAll();
+  @Get('/courses/:courseId/lessons' )
+  findAll(@Param('courseId') courseId:string) {
+    return this.lessonsService.getLessons(courseId);
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.lessonsService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateLessonDto: UpdateLessonDto) {
-    return this.lessonsService.update(+id, updateLessonDto);
-  }
-
-  @Delete(':id')
+  @Delete('/lessons/:id')
   remove(@Param('id') id: string) {
-    return this.lessonsService.remove(+id);
+    return this.lessonsService.deleteLesson(id);
+  }
+
+  @Patch('/courses/:courseId/lessons/reorder')
+  reorder(@Param('courseId') courseId:string, @Body('newOrder') newOrder :number[]){
+    return this.lessonsService.updateOrder(courseId,newOrder)
   }
 }
